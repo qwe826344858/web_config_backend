@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=FastAPI Web Backend
+      # 显式设置 DEBUG 为 false 以匹配生产环境
+      - DEBUG=false
+      # 这里不覆盖 REDIS/MYSQL 配置，容器将默认读取 config/settings.py 中的值
+      # 或者读取容器内的 .env 文件（如果被 COPY 进去的话）
+      # 如果需要覆盖，可以在这里取消注释并修改
+      # - REDIS_HOST=39.108.212.56
+      # - MYSQL_HOST=47.107.241.253
+    volumes:
+      - .:/app
+    # 使用 host.docker.internal 允许容器访问宿主机（如果数据库在宿主机本地）
+    # 如果数据库是远程 IP（如代码中的 47.107.241.253），则不需要 extra_hosts
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    command: uvicorn main:app --host 0.0.0.0 --port 8000

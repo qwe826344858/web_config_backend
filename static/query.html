@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配置中心 - 查询</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header header-row">
+        <div>
+          <div class="title">配置中心</div>
+          <div class="subtitle">查询字符串配置</div>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="/ui/create">创建</a>
+          <a class="nav-link nav-link-active" href="/ui/query">查询</a>
+          <a class="nav-link" href="/ui/list">列表</a>
+        </nav>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <label class="label" for="queryKeyName">Key Name</label>
+          <input id="queryKeyName" class="input" placeholder="例如：demo" />
+        </div>
+
+        <div class="actions">
+          <button id="btnQuery" class="button primary">查询配置</button>
+          <button id="btnUpdate" class="button" style="background-color: #f5a623; color: white; border: none;">修改配置</button>
+          <button id="btnDelete" class="button danger">删除配置</button>
+          <button id="btnQueryReset" class="button">清空</button>
+        </div>
+
+        <div class="row two">
+          <div>
+            <div class="label">Redis Key</div>
+            <input id="queryRedisKey" class="input" readonly />
+          </div>
+          <div>
+            <div class="label">是否持久化</div>
+            <select id="queryPersist" class="input">
+              <option value="1">是（永久）</option>
+              <option value="0">否（有过期）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <div class="label">TTL（秒）</div>
+            <input id="queryTtl" class="input" type="number" placeholder="持久化时不填" />
+          </div>
+          <div>
+            <div class="label">Key Name</div>
+            <input id="queryKeyNameEcho" class="input" readonly />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Data</div>
+          <textarea id="queryData" class="textarea" placeholder="查询后展示"></textarea>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a class="link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+        <span class="sep">·</span>
+        <a class="link" href="/health" target="_blank" rel="noreferrer">健康检查</a>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-message" id="toastMessage"></div>
+      <button class="toast-close" id="toastClose" type="button">关闭</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-actions">
+          <button id="modalBtnCancel" class="button">取消</button>
+          <button id="modalBtnConfirm" class="button primary">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/ui_common.js"></script>
+    <script src="/static/query.js"></script>
+  </body>
+</html>
+

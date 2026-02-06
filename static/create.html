@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配置中心 - 创建</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header header-row">
+        <div>
+          <div class="title">配置中心</div>
+          <div class="subtitle">创建字符串配置</div>
+        </div>
+        <nav class="nav">
+          <a class="nav-link nav-link-active" href="/ui/create">创建</a>
+          <a class="nav-link" href="/ui/query">查询</a>
+          <a class="nav-link" href="/ui/list">列表</a>
+        </nav>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <label class="label" for="keyName">Key Name</label>
+          <input id="keyName" class="input" placeholder="例如：demo" />
+          <div class="hint">实际 Redis Key：CONFIG_CENTER_STRING_ + key_name</div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label class="label" for="persistenceState">是否持久化</label>
+            <select id="persistenceState" class="input">
+              <option value="1" selected>是（永久）</option>
+              <option value="0">否（设置超时）</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="timeoutTime">超时时间（秒）</label>
+            <input id="timeoutTime" class="input" type="number" min="1" placeholder="例如：60" />
+            <div class="hint">当“持久化=是”时将忽略超时时间</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="dataValue">Data</label>
+          <textarea id="dataValue" class="textarea" placeholder="要保存的字符串"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="btnCreate" class="button primary">创建配置</button>
+          <button id="btnReset" class="button">重置</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a class="link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+        <span class="sep">·</span>
+        <a class="link" href="/health" target="_blank" rel="noreferrer">健康检查</a>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-message" id="toastMessage"></div>
+      <button class="toast-close" id="toastClose" type="button">关闭</button>
+    </div>
+
+    <script src="/static/ui_common.js"></script>
+    <script src="/static/create.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>配置中心 - 列表</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .table-container {
+        overflow-x: auto;
+        margin-top: 16px;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .table th, .table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      .table th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .table tr:last-child td {
+        border-bottom: none;
+      }
+      .status-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .status-consistent { background: rgba(46, 229, 157, 0.15); color: var(--ok); }
+      .status-error { background: rgba(255, 90, 102, 0.15); color: var(--danger); }
+      .pagination {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .page-btn {
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .page-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .page-btn:hover:not(:disabled) {
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header header-row">
+        <div>
+          <div class="title">配置中心</div>
+          <div class="subtitle">配置列表与一致性校验</div>
+        </div>
+        <nav class="nav">
+          <a class="nav-link" href="/ui/create">创建</a>
+          <a class="nav-link" href="/ui/query">查询</a>
+          <a class="nav-link nav-link-active" href="/ui/list">列表</a>
+        </nav>
+      </header>
+
+      <section class="card">
+        <div class="row header-row" style="margin-top: 0; margin-bottom: 0;">
+          <div style="flex: 1;">
+            <input id="keyword" class="input" placeholder="输入 Redis Key 关键词进行搜索..." />
+          </div>
+          <button id="btnSearch" class="button primary" style="width: auto;">搜索</button>
+        </div>
+
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Redis Key</th>
+                <th style="width: 150px;">状态</th>
+                <th style="width: 100px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rows will be injected here -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span id="pageInfo">第 1 页</span>
+          <div style="display: flex; gap: 8px;">
+            <button id="btnPrev" class="page-btn">上一页</button>
+            <button id="btnNext" class="page-btn">下一页</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a class="link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+        <span class="sep">·</span>
+        <a class="link" href="/health" target="_blank" rel="noreferrer">健康检查</a>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-message" id="toastMessage"></div>
+      <button class="toast-close" id="toastClose" type="button">关闭</button>
+    </div>
+
+    <script src="/static/ui_common.js"></script>
+    <script src="/static/list.js"></script>
+  </body>
+</html>
